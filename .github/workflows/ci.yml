@@ -27,9 +27,23 @@ jobs:
             -project Relay.xcodeproj \
             -scheme Relay \
             -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO \
-            | tee build.log | grep -E "error:|warning: .*Relay/|Test Case|Executed|\*\* (TEST|BUILD)" || true
+            | tee build.log | grep -iE "error:|test case .*(passed|failed)|\*\* (TEST|BUILD)" || true
           grep -q "\*\* TEST SUCCEEDED \*\*" build.log
+
+      - name: Test summary
+        run: |
+          xcrun xcresulttool get test-results summary --path TestResults.xcresult --format json > summary.json
+          python3 - <<'PY'
+          import json, os
+          s = json.load(open("summary.json"))
+          line = f"{s['passedTests']} passed, {s['failedTests']} failed, {s['skippedTests']} skipped ({s['totalTestCount']} total)"
+          print(line)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Unit tests\n\n{line}\n")
+          assert s["totalTestCount"] > 0 and s["failedTests"] == 0, "no tests ran or some failed"
+          PY
 
       - name: Upload log on failure
         if: failure()
