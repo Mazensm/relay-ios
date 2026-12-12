@@ -3,22 +3,22 @@ import Foundation
 /// Bounded "have I seen this envelope?" set. Oldest ids are forgotten first.
 struct SeenCache {
     let capacity: Int
-    private var set = Set<UUID>()
+    private var ids = Set<UUID>()
     private var order: [UUID] = []
     private var head = 0
 
     init(capacity: Int) { self.capacity = capacity }
 
-    var count: Int { set.count }
-    func contains(_ id: UUID) -> Bool { set.contains(id) }
+    var count: Int { ids.count }
+    func contains(_ id: UUID) -> Bool { ids.contains(id) }
 
     /// Returns true if `id` was new.
     @discardableResult
     mutating func insert(_ id: UUID) -> Bool {
-        guard set.insert(id).inserted else { return false }
+        guard ids.insert(id).inserted else { return false }
         order.append(id)
-        if set.count > capacity {
-            set.remove(order[head])
+        if ids.count > capacity {
+            ids.remove(order[head])
             head += 1
             if head > capacity {
                 order.removeFirst(head)

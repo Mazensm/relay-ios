@@ -53,7 +53,7 @@ The router is plain Swift with no networking, so its behavior is tested directly
 
 ## Tests
 
-25 unit tests cover encryption round trips, per-message keys, wrong-recipient and tampering failures, ciphertext splicing, forged senders, signature stability across hops, JSON round trips, safety number symmetry, deduplication, TTL, expiry and clock skew, forgery not poisoning the dedup cache, echo suppression, store-and-forward, receipt authentication, bounded queues, and multi-hop delivery. CI runs them on an iOS simulator on every push.
+26 unit tests cover encryption round trips, per-message keys, wrong-recipient and tampering failures, ciphertext splicing, forged senders, signature stability across hops, JSON round trips, safety number symmetry, deduplication, TTL, expiry and clock skew, forgery not poisoning the dedup cache, echo suppression, store-and-forward, receipt authentication, bounded queues, and multi-hop delivery. CI runs them on an iOS simulator on every push.
 
 ## Run it
 
