@@ -96,7 +96,7 @@ struct Envelope: Codable, Equatable, Identifiable {
 
 private extension Data {
     mutating func appendField(_ field: Data) {
-        append(contentsOf: withUnsafeBytes(of: UInt32(field.count).bigEndian) { Array($0) })
+        append(contentsOf: Swift.withUnsafeBytes(of: UInt32(field.count).bigEndian) { Array($0) })
         append(field)
     }
 }
